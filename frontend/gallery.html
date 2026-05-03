@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzeria - Gallery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-pizza-slice"></i>
+                <span><span class="restaurant-name"></span></span>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="orders.html">My Orders</a>
+            </nav>
+            <div class="header-actions">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <button class="btn-login" onclick="openAuthModal()">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="gallery-section">
+        <div class="container">
+            <h1 class="page-title">Our Gallery</h1>
+            <p class="gallery-subtitle">Explore our delicious creations</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-card">
+                        <i class="fas fa-pizza-slice gallery-icon"></i>
+                        <h3>Fresh Pizzas</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-card">
+                        <i class="fas fa-hamburger gallery-icon"></i>
+                        <h3>Juicy Burgers</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-card">
+                        <i class="fas fa-ice-cream gallery-icon"></i>
+                        <h3>Sweet Desserts</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-card">
+                        <i class="fas fa-bread-slice gallery-icon"></i>
+                        <h3>Garlic Bread</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-card">
+                        <i class="fas fa-cheese gallery-icon"></i>
+                        <h3>Cheesy Delights</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-card">
+                        <i class="fas fa-coffee gallery-icon"></i>
+                        <h3>Hot Beverages</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="placeOrder()">Place Order</button>
+        </div>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeAuthModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 id="authTitle">Login</h2>
+            
+            <div id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="sendOTP()">Send OTP</button>
+                <button class="btn btn-secondary btn-block" onclick="switchToPasswordLogin()">Login with Password</button>
+                <p class="auth-switch">Don't have an account? <span onclick="switchToSignup()">Sign Up</span></p>
+            </div>
+
+            <div id="passwordLoginForm" style="display: none;">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="passwordEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="passwordInput" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="loginWithPassword()">Login</button>
+                <button class="btn btn-secondary btn-block" onclick="backToOTPLogin()">Back to OTP Login</button>
+            </div>
+
+            <div id="otpForm" style="display: none;">
+                <p class="otp-message">OTP sent to <span id="otpEmail"></span></p>
+                <div class="form-group">
+                    <label>Enter OTP</label>
+                    <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="verifyOTP()">Verify OTP</button>
+                <button class="btn btn-secondary btn-block" onclick="backToEmail()">Back</button>
+            </div>
+
+            <div id="passwordForm" style="display: none;">
+                <p class="otp-message">Create a secure password for your account</p>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="newPassword" placeholder="Enter password (min 6 characters)">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="setPassword()">Create Account</button>
+            </div>
+
+            <div id="signupForm" style="display: none;">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="sendSignupOTP()">Send OTP</button>
+                <p class="auth-switch">Already have an account? <span onclick="switchToLogin()">Login</span></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 <span class="restaurant-name"></span>. All rights reserved.</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

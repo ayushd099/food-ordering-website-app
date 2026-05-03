@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile - Pizzeria</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="admin-header-content">
+            <div class="admin-logo">
+                <i class="fas fa-pizza-slice"></i>
+                <span><span class="restaurant-name"></span> Admin</span>
+            </div>
+            <div class="admin-user">
+                <span id="adminName">Admin</span>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+        <nav class="admin-nav">
+            <a href="admin-dashboard.html" class="admin-nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="admin-orders.html" class="admin-nav-item">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Orders</span>
+            </a>
+            <a href="admin-menu.html" class="admin-nav-item">
+                <i class="fas fa-utensils"></i>
+                <span>Menu Management</span>
+            </a>
+            <a href="admin-users.html" class="admin-nav-item">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </a>
+            <a href="admin-profile.html" class="admin-nav-item active">
+                <i class="fas fa-user-circle"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="admin-container">
+            <h1 class="admin-title">Admin Profile</h1>
+            
+            <!-- Profile Info Card -->
+            <div class="admin-card" style="margin-bottom: 2rem;">
+                <div class="profile-header" style="text-align: center; padding: 2rem;">
+                    <div class="profile-avatar" style="width: 100px; height: 100px; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h2 id="profileName" style="color: var(--text-primary); margin-bottom: 0.5rem;">Admin Name</h2>
+                    <p id="profileEmail" style="color: var(--text-secondary);">admin@email.com</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem; border-top: 1px solid rgba(244, 162, 97, 0.2);">
+                    <div class="profile-info-item">
+                        <label style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <p id="profileEmailDetail" style="color: var(--text-primary); font-weight: 600;">admin@email.com</p>
+                    </div>
+                    
+                    <div class="profile-info-item">
+                        <label style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                            <i class="fas fa-shield-alt"></i> Role
+                        </label>
+                        <p style="color: var(--text-primary); font-weight: 600;">
+                            <span class="status-badge status-delivered">ADMIN</span>
+                        </p>
+                    </div>
+                    
+                    <div class="profile-info-item">
+                        <label style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                            <i class="fas fa-check-circle"></i> Status
+                        </label>
+                        <p id="profileVerified" style="color: var(--text-primary); font-weight: 600;">Verified</p>
+                    </div>
+                    
+                    <div class="profile-info-item">
+                        <label style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                            <i class="fas fa-key"></i> Password
+                        </label>
+                        <p id="profilePassword" style="color: var(--text-primary); font-weight: 600;">••••••••</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Change Password Card -->
+            <div class="admin-card">
+                <h2 class="section-title" id="passwordFormTitle">Set Password</h2>
+                <p id="passwordFormDescription" style="color: var(--text-secondary); margin-bottom: 1.5rem;">Set your admin password for secure login</p>
+                
+                <!-- Set Password Form (for first time) -->
+                <form id="setPasswordForm" onsubmit="setPassword(event)" style="max-width: 600px; display: none;">
+                    <div class="form-group">
+                        <label>New Password * (minimum 6 characters)</label>
+                        <input type="password" id="setNewPassword" placeholder="Enter new password" required minlength="6">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Confirm New Password *</label>
+                        <input type="password" id="setConfirmPassword" placeholder="Confirm new password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-key"></i> Set Password
+                    </button>
+                </form>
+                
+                <!-- Change Password Form (when password exists) -->
+                <form id="changePasswordForm" onsubmit="changePassword(event)" style="max-width: 600px; display: none;">
+                    <div class="form-group">
+                        <label>Current Password *</label>
+                        <input type="password" id="currentPassword" placeholder="Enter current password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>New Password * (minimum 6 characters)</label>
+                        <input type="password" id="newPassword" placeholder="Enter new password" required minlength="6">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Confirm New Password *</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm new password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin-profile.js"></script>
+</body>
+</html>

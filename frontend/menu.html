@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzeria - Menu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-pizza-slice"></i>
+                <span><span class="restaurant-name"></span></span>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="menu.html" class="active">Menu</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="orders.html">My Orders</a>
+            </nav>
+            <div class="header-actions">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <button class="btn-login" onclick="openAuthModal()">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="menu-section">
+        <div class="container">
+            <h1 class="page-title">Our Menu</h1>
+            
+            <div class="menu-controls">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search food items..." onkeyup="searchFood()">
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+                    <button class="filter-btn" onclick="filterMenu('pizza')">Pizza</button>
+                    <button class="filter-btn" onclick="filterMenu('burger')">Burger</button>
+                    <button class="filter-btn" onclick="filterMenu('pasta')">Pasta</button>
+                    <button class="filter-btn" onclick="filterMenu('red-sauce-pasta')">Red Sauce Pasta</button>
+                    <button class="filter-btn" onclick="filterMenu('fries')">Fries</button>
+                    <button class="filter-btn" onclick="filterMenu('garlic-bread')">Garlic Bread</button>
+                    <button class="filter-btn" onclick="filterMenu('pocket-pizza')">Pocket Pizza</button>
+                    <button class="filter-btn" onclick="filterMenu('combos')">Combos</button>
+                </div>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="placeOrder()">Place Order</button>
+        </div>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeAuthModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 id="authTitle">Login</h2>
+            
+            <div id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="sendOTP()">Send OTP</button>
+                <button class="btn btn-secondary btn-block" onclick="switchToPasswordLogin()">Login with Password</button>
+                <p class="auth-switch">Don't have an account? <span onclick="switchToSignup()">Sign Up</span></p>
+            </div>
+
+            <div id="passwordLoginForm" style="display: none;">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="passwordEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="passwordInput" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="loginWithPassword()">Login</button>
+                <button class="btn btn-secondary btn-block" onclick="backToOTPLogin()">Back to OTP Login</button>
+            </div>
+
+            <div id="otpForm" style="display: none;">
+                <p class="otp-message">OTP sent to <span id="otpEmail"></span></p>
+                <div class="form-group">
+                    <label>Enter OTP</label>
+                    <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="verifyOTP()">Verify OTP</button>
+                <button class="btn btn-secondary btn-block" onclick="backToEmail()">Back</button>
+            </div>
+
+            <div id="passwordForm" style="display: none;">
+                <p class="otp-message">Create a secure password for your account</p>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="newPassword" placeholder="Enter password (min 6 characters)">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="setPassword()">Create Account</button>
+            </div>
+
+            <div id="signupForm" style="display: none;">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="signupPhone" placeholder="Enter your 10-digit phone number" maxlength="10">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="sendSignupOTP()">Send OTP</button>
+                <p class="auth-switch">Already have an account? <span onclick="switchToLogin()">Login</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="close-modal" onclick="closeCheckoutModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Checkout - Delivery Details</h2>
+            
+            <form id="checkoutForm" onsubmit="submitCheckout(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="checkoutName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="checkoutPhone" placeholder="Enter your phone number" required pattern="[0-9]{10}" maxlength="10">
+                    <small style="color: var(--text-secondary); font-size: 0.85rem;">10-digit mobile number</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Delivery Address *</label>
+                    <textarea id="checkoutAddress" placeholder="House/Flat No., Street, Area" required rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Landmark (Optional)</label>
+                    <input type="text" id="checkoutLandmark" placeholder="Nearby landmark">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" id="checkoutCity" placeholder="City" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Pincode *</label>
+                        <input type="text" id="checkoutPincode" placeholder="Pincode" required pattern="[0-9]{6}" maxlength="6">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Special Instructions (Optional)</label>
+                    <textarea id="checkoutInstructions" placeholder="Any special delivery instructions" rows="2"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Delivery Distance (km) *</label>
+                    <input type="number" id="checkoutDistance" placeholder="Enter distance in km" required min="0" max="10" step="0.1">
+                    <small style="color: var(--text-secondary); font-size: 0.85rem;">We deliver within 10 km only</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Payment Method *</label>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;">
+                        <label style="display: flex; align-items: center; padding: 1rem; background: rgba(255,255,255,0.05); border: 2px solid rgba(244,162,97,0.3); border-radius: 10px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="paymentMethod" value="UPI" id="paymentUPI" required style="margin-right: 0.75rem; width: 18px; height: 18px; cursor: pointer;" onchange="togglePaymentSection()">
+                            <div>
+                                <strong style="color: var(--accent-primary);">Pay via UPI</strong>
+                                <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem; color: var(--text-secondary);">Pay using UPI apps like GPay, PhonePe, Paytm</p>
+                            </div>
+                        </label>
+                        <label style="display: flex; align-items: center; padding: 1rem; background: rgba(255,255,255,0.05); border: 2px solid rgba(244,162,97,0.3); border-radius: 10px; cursor: pointer; transition: all 0.3s;">
+                            <input type="radio" name="paymentMethod" value="COD" id="paymentCOD" required style="margin-right: 0.75rem; width: 18px; height: 18px; cursor: pointer;" onchange="togglePaymentSection()">
+                            <div>
+                                <strong style="color: var(--accent-primary);">Cash on Delivery (COD)</strong>
+                                <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem; color: var(--text-secondary);">Pay with cash when order is delivered</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- UPI Payment Section (Hidden by default) -->
+                <div id="upiPaymentSection" style="display: none; background: rgba(244, 162, 97, 0.1); padding: 1.5rem; border-radius: 10px; margin: 1rem 0;">
+                    <h4 style="margin-bottom: 1rem; color: var(--accent-primary); text-align: center;">
+                        <i class="fas fa-qrcode"></i> UPI Payment
+                    </h4>
+                    <div style="text-align: center;">
+                        <div style="background: white; padding: 1rem; border-radius: 10px; display: inline-block; margin-bottom: 1rem;">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=pizzeria@upi%26pn=RESTAURANT_NAME%26am=" id="upiQRCode" alt="UPI QR Code" style="width: 200px; height: 200px;">
+                        </div>
+                        <p style="margin: 0.5rem 0;"><strong>UPI ID:</strong> <span style="color: var(--accent-primary);">pizzeria@upi</span></p>
+                        <p style="margin: 0.5rem 0;"><strong>Amount:</strong> <span style="color: var(--accent-primary); font-size: 1.2rem;" id="upiAmount">₹0</span></p>
+                        <button type="button" class="btn btn-primary" onclick="openUPIApp()" style="margin: 1rem 0; width: 100%;">
+                            <i class="fas fa-mobile-alt"></i> Pay via UPI App
+                        </button>
+                        <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; text-align: left; font-size: 0.9rem;">
+                            <p style="margin: 0.5rem 0;"><strong>Instructions:</strong></p>
+                            <ol style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                                <li>Scan QR code or click "Pay via UPI App"</li>
+                                <li>Complete payment in your UPI app</li>
+                                <li>Return here and click "I Have Paid"</li>
+                            </ol>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="confirmUPIPayment()" style="margin-top: 1rem; width: 100%;">
+                            <i class="fas fa-check-circle"></i> I Have Paid
+                        </button>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(244, 162, 97, 0.1); padding: 1rem; border-radius: 10px; margin: 1.5rem 0;">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--accent-primary);">Order Summary</h4>
+                    <div id="checkoutSummary"></div>
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(244, 162, 97, 0.3);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Items Total:</span>
+                            <span id="checkoutItemsTotal">₹0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Delivery Charge:</span>
+                            <span id="checkoutDeliveryCharge">₹40</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding-top: 0.5rem; border-top: 1px solid rgba(244, 162, 97, 0.3);">
+                            <strong>Grand Total:</strong>
+                            <strong id="checkoutTotal" style="color: var(--accent-primary); font-size: 1.3rem;">₹0</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block" id="placeOrderBtn">
+                    <i class="fas fa-check-circle"></i> Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div class="modal" id="invoiceModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <button class="close-modal" onclick="closeInvoiceModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="invoiceContent"></div>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button class="btn btn-primary" onclick="downloadInvoice()">
+                    <i class="fas fa-download"></i> Download Invoice (PDF)
+                </button>
+                <button class="btn btn-secondary" onclick="closeInvoiceModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 <span class="restaurant-name"></span>. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

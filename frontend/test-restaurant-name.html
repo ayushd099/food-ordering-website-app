@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzeria - Test Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 2rem; background: #121212; color: white; }
+        .test-section { margin: 2rem 0; padding: 1rem; border: 1px solid #f4a261; border-radius: 8px; }
+        .restaurant-name { color: #f4a261; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Restaurant Name Dynamic System Test</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Logo/Header</h2>
+        <p>Restaurant Name: <span class="restaurant-name"></span></p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 2: Welcome Message</h2>
+        <p>Welcome to <span class="restaurant-name"></span>! We serve the best food in town.</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 3: Footer</h2>
+        <p>&copy; 2026 <span class="restaurant-name"></span>. All rights reserved.</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 4: Admin Panel</h2>
+        <p><span class="restaurant-name"></span> Admin Dashboard</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Instructions</h2>
+        <p>To change the restaurant name:</p>
+        <ol>
+            <li>Open <code>frontend/js/config.js</code></li>
+            <li>Change <code>const RESTAURANT_NAME = "Hestia";</code> to your desired name</li>
+            <li>Refresh the page to see changes</li>
+        </ol>
+    </div>
+
+    <script src="js/config.js"></script>
+</body>
+</html>
